@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 from collections import defaultdict, deque
 from datetime import date
@@ -236,6 +237,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urlparse(self.path)
+        if parsed.path == "/health":
+            self._json({"status": "ok"})
+            return
         if parsed.path == "/api/dashboard":
             q = parse_qs(parsed.query)
             start = q.get("from", ["2026-12-01"])[0]
@@ -271,6 +275,9 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(content)
 
     def do_POST(self):
+        if os.environ.get("DEMO_READ_ONLY", "0") == "1":
+            self._json({"error": "Публичная демонстрация доступна только для чтения"}, 403)
+            return
         if self.path not in ("/api/receipts", "/api/sales"):
             self._json({"error": "Маршрут не найден"}, 404)
             return
@@ -305,8 +312,10 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     init_db()
-    server = ThreadingHTTPServer(("127.0.0.1", 8765), Handler)
-    print("EXPIM Analytics: http://127.0.0.1:8765")
+    host = os.environ.get("HOST", "127.0.0.1")
+    port = int(os.environ.get("PORT", "8765"))
+    server = ThreadingHTTPServer((host, port), Handler)
+    print(f"EXPIM Analytics: http://{host}:{port}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

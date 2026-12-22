@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: expim-analytics
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python app.py"
+    healthCheckPath: /health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: DEMO_READ_ONLY
+        value: "1"
