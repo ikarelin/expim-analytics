@@ -1,5 +1,8 @@
 # EXPIM Analytics
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/ikarelin/expim-analytics)
+
+
 Локальный прототип управленческой аналитики для товарного бизнеса на Ozon и Wildberries. Python 3 + SQLite + HTML/CSS/JavaScript, без внешних Python-зависимостей.
 
 ## Запуск
