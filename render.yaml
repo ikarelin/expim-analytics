@@ -3,6 +3,8 @@ services:
     name: expim-analytics
     runtime: python
     plan: free
+    region: frankfurt
+    autoDeployTrigger: off
     buildCommand: "pip install -r requirements.txt"
     startCommand: "python app.py"
     healthCheckPath: /health
