@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EXPIM | Управленческая аналитика</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">E</div><div><b>EXPIM</b><span>OPERATIONS INTELLIGENCE</span></div></div>
+    <div class="workspace-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+    <nav>
+      <button class="nav-item active" data-view="overview"><span class="nav-icon">▦</span>Обзор</button>
+      <button class="nav-item" data-view="sales"><span class="nav-icon">↗</span>Продажи</button>
+      <button class="nav-item" data-view="stock"><span class="nav-icon">▤</span>Товарные остатки</button>
+      <button class="nav-item" data-view="purchases"><span class="nav-icon">＋</span>Поступления</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="connection"><i></i><span>Локальная база данных</span></div><div class="profile"><div class="avatar">ИК</div><div><b>Руководитель</b><small>Демо-пространство</small></div><span class="dots">•••</span></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="breadcrumbs">Аналитика <span>/</span> <b id="crumb">Обзор</b></div><h1 id="page-title">Доброе утро</h1><p class="subtitle">Сводка по продажам, прибыли и товарным запасам</p></div><div class="top-actions"><div class="period"><label for="date-from">ПЕРИОД</label><input id="date-from" type="date" value="2026-12-01"><span>—</span><input id="date-to" type="date" value="2026-12-31"></div><button class="button button-quiet" id="refresh">↻ Обновить</button><button class="button button-primary" id="add-sale">＋ Добавить продажу</button></div></header>
+    <div class="notice"><span class="notice-icon">i</span><span>Демонстрационные данные за 1-7 декабря 2026. Все суммы в рублях. Себестоимость рассчитывается по FIFO.</span><button id="dismiss-notice">×</button></div>
+    <section id="overview-view" class="view active">
+      <div class="section-heading"><div><h2>Финансовый результат</h2><p>Ключевые показатели за выбранный период</p></div><span class="updated" id="updated-at">Обновлено только что</span></div>
+      <div class="kpi-grid">
+        <article class="kpi-card featured"><div class="kpi-top"><span>Чистая прибыль</span><span class="kpi-icon">↗</span></div><div class="kpi-value" id="kpi-profit">—</div><div class="kpi-foot"><span class="positive" id="kpi-margin">—</span><span>маржинальность</span></div><div class="sparkline"><i style="height:22%"></i><i style="height:34%"></i><i style="height:28%"></i><i style="height:48%"></i><i style="height:38%"></i><i style="height:62%"></i><i style="height:54%"></i><i style="height:78%"></i><i style="height:67%"></i><i style="height:92%"></i></div></article>
+        <article class="kpi-card"><div class="kpi-top"><span>Выручка</span><span class="kpi-icon">₽</span></div><div class="kpi-value" id="kpi-revenue">—</div><div class="kpi-foot"><span class="muted" id="kpi-units">—</span><span>продано единиц</span></div></article>
+        <article class="kpi-card"><div class="kpi-top"><span>Себестоимость</span><span class="kpi-icon">◫</span></div><div class="kpi-value" id="kpi-cogs">—</div><div class="kpi-foot"><span class="muted">По методу FIFO</span></div></article>
+        <article class="kpi-card"><div class="kpi-top"><span>Расходы площадок</span><span class="kpi-icon">↘</span></div><div class="kpi-value" id="kpi-expenses">—</div><div class="kpi-foot"><span class="muted">Комиссия, логистика, реклама</span></div></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel chart-panel"><div class="panel-head"><div><h3>Динамика выручки</h3><p>Распределение продаж по дням</p></div><span class="legend"><i></i>Выручка</span></div><div id="revenue-chart" class="bar-chart"></div></article>
+        <article class="panel stock-summary"><div class="panel-head"><div><h3>Товарный запас</h3><p>Оценка по закупочной стоимости</p></div><span class="stock-symbol">▤</span></div><div class="stock-total" id="stock-value">—</div><div class="stock-caption" id="stock-units">— единиц на складе</div><div id="stock-mini" class="stock-mini"></div><a class="text-link" href="#" data-go="stock">Открыть остатки <span>→</span></a></article>
+      </div>
+      <div class="content-grid lower-grid">
+        <article class="panel"><div class="panel-head"><div><h3>Эффективность товаров</h3><p>Прибыль после себестоимости и расходов</p></div><a href="#" class="text-link" data-go="sales">Все продажи →</a></div><div class="table-wrap"><table><thead><tr><th>ТОВАР</th><th>ВЫРУЧКА</th><th>РАСХОДЫ</th><th>ПРИБЫЛЬ</th><th>МАРЖА</th></tr></thead><tbody id="product-table"></tbody></table></div></article>
+        <article class="panel"><div class="panel-head"><div><h3>Каналы продаж</h3><p>Сравнение маркетплейсов</p></div></div><div id="marketplace-list" class="marketplace-list"></div></article>
+      </div>
+      <article class="panel recent-panel"><div class="panel-head"><div><h3>Последние продажи</h3><p>Финансовая детализация операций</p></div><a href="#" class="text-link" data-go="sales">Журнал продаж →</a></div><div class="table-wrap"><table><thead><tr><th>ДАТА</th><th>ПЛОЩАДКА</th><th>ТОВАР</th><th>КОЛ-ВО</th><th>ВЫРУЧКА</th><th>FIFO</th><th>РАСХОДЫ</th><th>ПРИБЫЛЬ</th></tr></thead><tbody id="recent-sales"></tbody></table></div></article>
+    </section>
+    <section id="sales-view" class="view"><div class="section-heading"><div><h2>Журнал продаж</h2><p>Выручка, себестоимость и расходы по каждой операции</p></div><button class="button button-primary" id="add-sale-2">＋ Добавить продажу</button></div><article class="panel"><div class="table-wrap"><table><thead><tr><th>ДАТА</th><th>ПЛОЩАДКА</th><th>ТОВАР</th><th>КОЛ-ВО</th><th>ЦЕНА</th><th>ВЫРУЧКА</th><th>FIFO</th><th>КОМИССИЯ</th><th>ЛОГИСТИКА</th><th>РЕКЛАМА</th><th>ПРИБЫЛЬ</th></tr></thead><tbody id="sales-table"></tbody></table></div></article></section>
+    <section id="stock-view" class="view"><div class="section-heading"><div><h2>Товарные остатки</h2><p>Количество и стоимость оставшихся FIFO-партий на конец периода</p></div><button class="button button-primary" id="add-receipt">＋ Новое поступление</button></div><div class="kpi-grid compact"><article class="kpi-card"><div class="kpi-top"><span>Стоимость остатков</span></div><div class="kpi-value" id="stock-kpi-value">—</div></article><article class="kpi-card"><div class="kpi-top"><span>Единиц на складе</span></div><div class="kpi-value" id="stock-kpi-units">—</div></article></div><article class="panel"><div class="table-wrap"><table><thead><tr><th>ТОВАР</th><th>ОСТАТОК</th><th>СТОИМОСТЬ</th><th>FIFO-ПАРТИИ</th></tr></thead><tbody id="stock-table"></tbody></table></div></article></section>
+    <section id="purchases-view" class="view"><div class="section-heading"><div><h2>Поступления товаров</h2><p>История закупок и входящих партий</p></div><button class="button button-primary" id="add-receipt-2">＋ Новое поступление</button></div><article class="panel"><div class="table-wrap"><table><thead><tr><th>ДАТА</th><th>ТОВАР</th><th>ПОСТАВЩИК</th><th>КОЛИЧЕСТВО</th><th>ЦЕНА ЗАКУПКИ</th><th>СУММА</th></tr></thead><tbody id="receipts-table"></tbody></table></div></article></section>
+    <footer><span>EXPIM Analytics · прототип управленческой системы</span><span>SQLite · FIFO · локальный режим</span></footer>
+  </main>
+  <div class="modal-backdrop" id="modal"><div class="modal"><div class="modal-head"><div><span class="eyebrow">НОВАЯ ОПЕРАЦИЯ</span><h2 id="modal-title">Добавить продажу</h2></div><button class="icon-button" id="modal-close">×</button></div><form id="operation-form"><div id="sale-fields"><div class="form-grid"><label>Дата<input name="date" type="date" value="2026-12-08" required></label><label>Товар<select name="product_id" id="sale-product" required></select></label><label>Маркетплейс<select name="marketplace_id" id="sale-marketplace" required></select></label><label>Количество<input name="quantity" type="number" min="1" step="1" value="1" required></label><label>Цена за единицу, ₽<input name="unit_price" type="number" min="0" step="1" value="1500" required></label></div><div class="form-divider">РАСХОДЫ ПО ПРОДАЖЕ</div><div class="form-grid three"><label>Комиссия, ₽<input name="commission" type="number" min="0" value="0"></label><label>Логистика, ₽<input name="logistics" type="number" min="0" value="0"></label><label>Реклама, ₽<input name="advertising" type="number" min="0" value="0"></label></div></div><div id="receipt-fields" class="hidden"><div class="form-grid"><label>Дата<input name="receipt_date" type="date" value="2026-12-08"></label><label>Товар<select name="receipt_product_id" id="receipt-product"></select></label><label>Количество<input name="receipt_quantity" type="number" min="1" value="1"></label><label>Цена закупки, ₽<input name="unit_cost" type="number" min="0" value="900"></label><label class="span-2">Поставщик<input name="supplier" type="text" placeholder="Название поставщика"></label></div></div><div class="form-error" id="form-error"></div><div class="modal-actions"><button type="button" class="button button-quiet" id="cancel-modal">Отмена</button><button type="submit" class="button button-primary" id="submit-operation">Сохранить операцию</button></div></form></div></div>
+  <script src="/app.js"></script>
+</body>
+</html>
